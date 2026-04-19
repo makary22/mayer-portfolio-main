@@ -1,0 +1,128 @@
+.about_container {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 4rem;
+}
+
+.about_me {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 2rem;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    var(--color-primary),
+    transparent
+  );
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.about_me-image {
+  border-radius: 2rem;
+  overflow: hidden;
+  transform: rotate(0deg);
+  transition: var(--transition);
+  border: 1px solid var(--glass-border);
+}
+
+.about_me-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px var(--color-primary-variant);
+}
+
+.about_cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.about_card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.about_card:hover {
+  background: var(--glass-border);
+  border-color: var(--color-primary);
+  transform: translateY(-10px);
+}
+
+.about_card h5 {
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--color-light);
+}
+
+.about_content p {
+  margin: 0 0 1.4rem;
+  color: var(--color-light);
+  font-size: 1.03rem;
+  line-height: 1.8;
+}
+
+.about_block-title {
+  margin-bottom: 1rem;
+  color: var(--color-white);
+}
+
+.about_value-list {
+  margin: 0 0 1.8rem;
+  padding-left: 1.2rem;
+}
+
+.about_value-list li {
+  list-style: disc;
+  color: var(--color-light);
+  margin-bottom: 0.4rem;
+}
+
+/* media Query */
+
+/* media Query */
+
+@media (max-width: 1024px) {
+  .about_container {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .about_me {
+    width: min(360px, 100%);
+    margin: 0 auto;
+  }
+  .about_content p {
+    margin: 1rem 0 1.5rem;
+    text-align: center;
+  }
+  .about_cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .about_me {
+    width: min(300px, 100%);
+  }
+  .about_content {
+    text-align: center;
+  }
+  .about_card {
+    text-align: center;
+  }
+  .about_value-list {
+    padding-left: 0;
+    list-style-position: inside;
+  }
+  .about_content p {
+    margin: 1.5rem 0;
+    font-size: 1rem;
+  }
+}
